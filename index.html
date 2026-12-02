@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshot Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="panel" aria-label="Controls">
+      <section class="group">
+        <label class="label" for="mediaInput">Image</label>
+        <label class="input-file" for="mediaInput">
+          <span id="mediaName" class="truncate">Upload image</span>
+          <span class="kbd">Upload</span>
+        </label>
+        <input id="mediaInput" type="file" accept="image/*" hidden>
+      </section>
+
+      <section class="group">
+        <span class="label" id="aspect-label">Aspect ratio</span>
+        <div class="segmented" id="aspectRatio" role="radiogroup" aria-labelledby="aspect-label">
+          <button type="button" class="seg active" role="radio" aria-checked="true" data-ratio="16:9">16:9</button>
+          <button type="button" class="seg" role="radio" aria-checked="false" data-ratio="1:1">1:1</button>
+          <button type="button" class="seg" role="radio" aria-checked="false" data-ratio="9:16">9:16</button>
+          <button type="button" class="seg" role="radio" aria-checked="false" data-ratio="4:3">4:3</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <span class="label" id="bg-label">Background</span>
+        <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="bg-label">
+          <button class="swatch active" type="button" role="radio" aria-checked="true" data-bg="linear-gradient(135deg, #6366f1 0%, #a855f7 52%, #ec4899 100%)" style="background:linear-gradient(135deg,#6366f1 0%,#a855f7 52%,#ec4899 100%)" aria-label="Iris gradient"></button>
+          <button class="swatch" type="button" role="radio" aria-checked="false" data-bg="linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%)" style="background:linear-gradient(135deg,#0ea5e9 0%,#22d3ee 100%)" aria-label="Cyan gradient"></button>
+          <button class="swatch" type="button" role="radio" aria-checked="false" data-bg="linear-gradient(135deg, #22c55e 0%, #84cc16 100%)" style="background:linear-gradient(135deg,#22c55e 0%,#84cc16 100%)" aria-label="Lime gradient"></button>
+          <button class="swatch" type="button" role="radio" aria-checked="false" data-bg="linear-gradient(145deg, #f59e0b 0%, #ef4444 100%)" style="background:linear-gradient(145deg,#f59e0b 0%,#ef4444 100%)" aria-label="Ember gradient"></button>
+          <button class="swatch" type="button" role="radio" aria-checked="false" data-bg="linear-gradient(160deg, #09090b 0%, #27272a 100%)" style="background:linear-gradient(160deg,#09090b 0%,#27272a 100%)" aria-label="Zinc gradient"></button>
+          <button class="swatch" type="button" role="radio" aria-checked="false" data-bg="linear-gradient(135deg, #fafafa 0%, #d4d4d8 100%)" style="background:linear-gradient(135deg,#fafafa 0%,#d4d4d8 100%)" aria-label="Light gradient"></button>
+        </div>
+        <div class="row">
+          <label class="color-chip" for="bgColor">
+            <input id="bgColor" type="color" value="#6366f1">
+            <span>Color</span>
+          </label>
+          <label class="input-file small" for="bgImageInput">
+            <span id="bgImageName" class="truncate">BG image</span>
+            <span class="kbd">Upload</span>
+          </label>
+          <input id="bgImageInput" type="file" accept="image/*" hidden>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="group">
+        <div class="label-row">
+          <label class="label" for="radius">Radius</label>
+          <div class="num-input">
+            <input id="radiusNumber" type="number" min="0" max="56" value="20" inputmode="numeric" aria-label="Radius in pixels">
+            <span>px</span>
+          </div>
+        </div>
+        <input id="radius" type="range" min="0" max="56" value="20">
+      </section>
+
+      <section class="group">
+        <div class="label-row">
+          <label class="label" for="padding">Padding</label>
+          <div class="num-input">
+            <input id="paddingNumber" type="number" min="16" max="160" value="72" inputmode="numeric" aria-label="Padding in pixels">
+            <span>px</span>
+          </div>
+        </div>
+        <input id="padding" type="range" min="16" max="160" value="72">
+      </section>
+
+      <section class="group">
+        <div class="label-row">
+          <label class="label" for="shadow">Shadow</label>
+          <div class="num-input">
+            <input id="shadowNumber" type="number" min="0" max="100" value="45" inputmode="numeric" aria-label="Shadow intensity">
+          </div>
+        </div>
+        <input id="shadow" type="range" min="0" max="100" value="45">
+      </section>
+
+      <section class="group">
+        <div class="label-row">
+          <label class="label" for="scale">Scale</label>
+          <div class="num-input">
+            <input id="scaleNumber" type="number" min="50" max="100" value="100" inputmode="numeric" aria-label="Scale percent">
+            <span>%</span>
+          </div>
+        </div>
+        <input id="scale" type="range" min="50" max="100" value="100">
+      </section>
+
+      <div class="spacer"></div>
+
+      <div class="actions">
+        <button id="exportImageBtn" type="button" class="btn btn-primary">Export PNG</button>
+      </div>
+      <button id="resetBtn" type="button" class="btn btn-ghost btn-sm w-full">Reset</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </aside>
+
+    <main class="preview-area">
+      <div class="preview-shell">
+        <div id="canvas" class="canvas" aria-label="Preview">
+          <div id="frame" class="frame has-placeholder">
+            <div id="placeholder" class="placeholder">
+              <div class="placeholder-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M22 16l-5.2-5.2a2 2 0 0 0-2.8 0L3 22"/></svg>
+              </div>
+              <p>Upload an image</p>
+            </div>
+            <img id="screenshot" class="media" alt="Screenshot preview" hidden>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
