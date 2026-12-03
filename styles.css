@@ -155,6 +155,7 @@ img, video { display: block; max-width: 100%; }
 .color-chip input[type="color"]::-moz-color-swatch { border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; }
 
 .num-input {
+  width: 5rem;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -229,7 +230,7 @@ input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; backg
 }
 .check input { width: 14px; height: 14px; accent-color: var(--foreground); cursor: pointer; }
 
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 36px; padding: 0 16px;
@@ -242,7 +243,7 @@ input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; backg
 }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-sm { height: 32px; padding: 0 12px; font-size: 0.75rem; gap: 6px; }
-.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary { width: 100%; background: var(--primary); color: var(--primary-foreground); }
 .btn-primary:hover:not(:disabled) { background: #e4e4e7; }
 .btn-outline { border-color: var(--input); background: transparent; color: var(--foreground); }
 .btn-outline:hover:not(:disabled) { background: var(--accent); color: var(--accent-foreground); }
