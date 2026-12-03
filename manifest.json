@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenShot Studio",
+  "version": "1.0.0",
+  "icons": {
+    "16": "assets/16.ico",
+    "32": "assets/32.ico",
+    "48": "assets/48.ico",
+    "128": "assets/128.ico"
+  },
+  "author": "Pawan Hirumina",
+  "description": "Create cool images from your screenshots",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "screenshotstudio@pawanhirumina.dev",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/16.ico",
+      "32": "assets/32.ico",
+      "48": "assets/48.ico",
+      "128": "assets/128.ico"
+    },
+    "default_title": "ScreenShot Studio"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js"
+  }
+}
